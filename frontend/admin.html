@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — VR Frames</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Admin Console</span></div>
+          <h1>VR Frames Admin Dashboard</h1>
+          <p>Manage inventory, track customer orders, view registered accounts, and respond to studio inquiries.</p>
+        </div>
+        <button type="button" id="open-add-product-btn" class="btn btn-gold">+ Add New Product</button>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Total Revenue</span><strong id="adm-revenue">₹0</strong></div>
+          <div class="kpi-card"><span>Total Orders</span><strong id="adm-orders">0</strong></div>
+          <div class="kpi-card"><span>Active Products</span><strong id="adm-products">0</strong></div>
+          <div class="kpi-card"><span>Registered Users</span><strong id="adm-users">0</strong></div>
+        </div>
+
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="products">Products</button>
+          <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+          <button type="button" class="tab-btn" data-tab="users">Users</button>
+          <button type="button" class="tab-btn" data-tab="messages">Messages <span id="adm-unread-badge" class="badge badge-gold hidden" style="margin-left:6px;">0</span></button>
+        </div>
+
+        <!-- Products Tab -->
+        <div class="tab-panel active" id="tab-products">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-products-body">
+                <tr><td colspan="7" class="text-muted">Loading products...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div class="tab-panel" id="tab-orders">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+            <strong style="font-size:0.84rem;letter-spacing:0.1em;text-transform:uppercase;">Customer Orders</strong>
+            <select id="adm-order-filter" class="form-control" style="width:auto;min-width:180px;">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adm-orders-body">
+                <tr><td colspan="6" class="text-muted">Loading orders...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div class="tab-panel" id="tab-users">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                  <th>Orders</th>
+                  <th>Total Spent</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="adm-users-body">
+                <tr><td colspan="7" class="text-muted">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Messages Tab -->
+        <div class="tab-panel" id="tab-messages">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>Subject &amp; Message</th>
+                  <th>Received</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adm-messages-body">
+                <tr><td colspan="5" class="text-muted">Loading messages...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-overlay" id="product-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="modal-product-title">
+      <div class="modal-header">
+        <h3 id="modal-product-title">Add New Product</h3>
+        <button type="button" id="close-product-modal" aria-label="Close" style="font-size:1.6rem;">&times;</button>
+      </div>
+      <form id="product-form" novalidate>
+        <div class="modal-body">
+          <div id="product-form-alert"></div>
+          <input type="hidden" id="pf-id" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pf-name">Product Name *</label>
+              <input type="text" id="pf-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-category">Category *</label>
+              <select id="pf-category" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pf-price">Selling Price (₹) *</label>
+              <input type="number" id="pf-price" class="form-control" min="1" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-compare">Compare-At Price (₹)</label>
+              <input type="number" id="pf-compare" class="form-control" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pf-stock">Stock Quantity *</label>
+              <input type="number" id="pf-stock" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-sizes">Sizes (comma-separated)</label>
+              <input type="text" id="pf-sizes" class="form-control" value="8x10 in,12x16 in,16x20 in" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pf-material">Material</label>
+              <input type="text" id="pf-material" class="form-control" value="Solid Hardwood & Archival Glass" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-color">Finish / Colour</label>
+              <input type="text" id="pf-color" class="form-control" value="Matte Black & Brushed Gold" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pf-image">Image Path or URL *</label>
+            <input type="text" id="pf-image" class="form-control" placeholder="images/cat-photo-frames.jpg" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pf-description">Description *</label>
+            <textarea id="pf-description" class="form-control" required></textarea>
+          </div>
+
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="pf-featured" />
+              <span>Mark as Featured</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="pf-active" checked />
+              <span>Active (visible in store)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancel-product-modal">Cancel</button>
+          <button type="submit" class="btn btn-gold" id="save-product-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

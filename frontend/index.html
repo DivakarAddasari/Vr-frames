@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR Frames — Luxury Photography &amp; Custom Frames</title>
+  <meta name="description" content="Discover handcrafted black, ivory, walnut, and champagne-gold photo frames at VR Frames. Shop wall frames, wedding frames, collage sets, and custom studio framing." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <img src="images/hero-gallery.jpg" alt="Curated gallery wall of matte black and brushed gold frames" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Est. 2018 &middot; Fine Art Framing</span>
+          <h1>Frame Every Memory in <em>Timeless Gold</em></h1>
+          <p>Museum-grade photo frames crafted from kiln-dried hardwood, brushed champagne brass, and archival UV glazing — built to elevate every portrait, vow, and story.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-gold btn-lg">Explore Collection</a>
+            <a href="products.html?category=customized-frames" class="btn btn-outline-light btn-lg">Custom Framing</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>18,000+</strong>
+              <span>Homes Framed</span>
+            </div>
+            <div class="hero-metric">
+              <strong>8</strong>
+              <span>Signature Series</span>
+            </div>
+            <div class="hero-metric">
+              <strong>4.9 / 5</strong>
+              <span>Client Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-bar" aria-label="Brand guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div>
+            <strong>Archival Protection</strong>
+            <span>Acid-free mats &amp; UV-shield glazing</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          </div>
+          <div>
+            <strong>Insured Delivery</strong>
+            <span>Free shipping on orders above ₹2,500</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.6 5.8 21 7 14 2 9.3 9 8.5 12 2"></polygon></svg>
+          </div>
+          <div>
+            <strong>Hand-Finished Craft</strong>
+            <span>Precision mitered &amp; gilded corners</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div>
+            <strong>Bespoke Concierge</strong>
+            <span>Custom sizing &amp; gift engraving</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Categories</span>
+            <h2 class="section-title">Designed for Every Wall &amp; Story</h2>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">View All Frames</a>
+        </div>
+        <div class="category-grid" id="home-categories">
+          <!-- Loaded dynamically from /api/categories -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Atelier Highlights</span>
+            <h2 class="section-title">Signature Bestsellers</h2>
+            <p class="section-subtitle">Our most sought-after black, ivory, solid walnut, and champagne-gold frames, ready to dispatch.</p>
+          </div>
+          <a href="products.html?sort=featured" class="btn btn-primary btn-sm">Shop Bestsellers</a>
+        </div>
+        <div class="product-grid" id="home-featured">
+          <!-- Skeleton / loaded from /api/products?featured=true -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Craft Spotlight -->
+    <section class="section">
+      <div class="container split-feature reveal">
+        <div class="split-media">
+          <div class="split-frame-accent"></div>
+          <img src="images/about-studio.jpg" alt="Master frame maker workbench with gilded gold moldings and mitered walnut corners" />
+        </div>
+        <div>
+          <span class="eyebrow">The VR Frames Atelier</span>
+          <h2 class="section-title">Handcrafted With Precision &amp; Gold-Leaf Detail</h2>
+          <p class="section-subtitle">Every VR Frame passes through twelve studio checks — from kiln-seasoned timber milling and hand-sanded corners to dust-free archival mounting.</p>
+          <ul class="feature-list">
+            <li>Solid Indian teak, dark walnut, and anodized champagne-brass profiles.</li>
+            <li>Museum-grade acid-free cotton rag mats that prevent yellowing for decades.</li>
+            <li>Custom sizing and optional engraved brass gift plates for milestone occasions.</li>
+            <li>Triple-layer honeycomb crushproof packaging insured across India.</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="about.html" class="btn btn-primary">Our Story</a>
+            <a href="contact.html" class="btn btn-outline">Request Custom Size</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Client Stories</span>
+          <h2 class="section-title">Trusted by Collectors &amp; Families</h2>
+          <p class="section-subtitle">What interior designers, wedding photographers, and homeowners say about VR Frames.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;The Atelier Gallery Wall Trio transformed our entire living room. The gold inner fillet catches evening light so subtly.&rdquo;</blockquote>
+            <div class="testimonial-author">
+              <strong>Ananya Krishnan</strong>
+              <span>Interior Architect, Bengaluru</span>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;We ordered the Solstice Ivory wedding frame for our anniversary portrait. Packaging was flawless and the beading looks heirloom-grade.&rdquo;</blockquote>
+            <div class="testimonial-author">
+              <strong>Rohan &amp; Meera Nair</strong>
+              <span>Verified Buyers, Mumbai</span>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;As a studio photographer, archival matting matters deeply. VR Frames consistently delivers gallery-ready consistency.&rdquo;</blockquote>
+            <div class="testimonial-author">
+              <strong>Vikramaditya Rao</strong>
+              <span>Fine Art Photographer, Hyderabad</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-sm section-soft">
+      <div class="container text-center">
+        <span class="eyebrow">Curated Gifting</span>
+        <h2 class="section-title" style="max-width:680px;margin:0 auto;">Ready to Frame Your Next Milestone?</h2>
+        <p class="section-subtitle" style="margin:12px auto 28px;">Explore our full catalog or speak with our studio specialists for wedding, corporate, or bespoke gallery installations.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="products.html" class="btn btn-primary btn-lg">Shop All Frames</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Talk to Concierge</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

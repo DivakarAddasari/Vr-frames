@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame Details — VR Frames</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section-sm" style="border-bottom:1px solid var(--border);background:var(--bg-soft);padding:20px 0;">
+      <div class="container">
+        <div class="breadcrumb" style="margin:0;color:var(--text-muted);" id="details-breadcrumb">
+          <a href="index.html" style="color:var(--text-muted);">Home</a> <span>/</span>
+          <a href="products.html" style="color:var(--text-muted);">Frames</a> <span>/</span>
+          <span>Details</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container" id="product-details-container">
+        <div class="details-layout">
+          <div class="skeleton" style="aspect-ratio:1/1;width:100%;"></div>
+          <div>
+            <div class="skeleton" style="height:18px;width:30%;margin-bottom:14px;"></div>
+            <div class="skeleton" style="height:44px;width:90%;margin-bottom:18px;"></div>
+            <div class="skeleton" style="height:32px;width:40%;margin-bottom:24px;"></div>
+            <div class="skeleton" style="height:120px;width:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm section-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">You May Also Love</span>
+            <h2 class="section-title">Related Frames</h2>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">Explore All</a>
+        </div>
+        <div class="product-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/product-details.js"></script>
+</body>
+</html>
